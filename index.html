@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وديني - Waddeni | مركز الخصوصية والدعم</title>
+  <meta name="description" content="صفحة سياسة الخصوصية وحذف الحساب لتطبيق وديني (Waddeni) المقدم من KS Solutions EG." />
+  <style>
+    :root {
+      --bg: #070f26;
+      --surface: #0e1c45;
+      --border: rgba(148, 163, 184, 0.18);
+      --primary: #2563eb;
+      --primary-light: #60a5fa;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #162e6e 0%, var(--bg) 50%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.7;
+    }
+
+    .wrap {
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.4);
+    }
+
+    h1 { margin: 0 0 6px; font-size: 2rem; }
+    .subtitle { color: var(--muted); margin: 0 0 28px; font-size: 1.05rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      text-align: start;
+    }
+
+    .card {
+      display: block;
+      background: rgba(14, 28, 69, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
+    }
+
+    .card.danger:hover {
+      border-color: var(--danger);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: rgba(37, 99, 235, 0.2);
+      color: var(--primary-light);
+    }
+
+    .card.danger .tag {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+    }
+
+    .card h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .en {
+      direction: ltr;
+      text-align: left;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--subtle);
+    }
+
+    footer {
+      margin-top: 32px;
+      font-size: 0.9rem;
+      color: var(--subtle);
+    }
+    footer a { color: var(--primary-light); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="logo">W</div>
+    <h1>وديني · Waddeni</h1>
+    <p class="subtitle">منظومة حجز الميكروباصات والرحلات الإقليمية في مصر — KS Solutions EG</p>
+
+    <div class="grid">
+      <a class="card" href="./privacy-policy.html">
+        <span class="tag">Privacy</span>
+        <h2>سياسة الخصوصية</h2>
+        <p>تعرّف على البيانات التي نجمعها وكيفية حمايتها واستخدامها في تطبيق وديني.</p>
+        <p class="en">Read how Waddeni (com.waddeni.app) collects, uses, and protects your data.</p>
+      </a>
+
+      <a class="card danger" href="./delete-account.html">
+        <span class="tag">Account Deletion</span>
+        <h2>حذف الحساب والبيانات</h2>
+        <p>تقديم طلب رسمي لحذف حسابك وجميع بياناتك الشخصية نهائياً من التطبيق.</p>
+        <p class="en">Request permanent deletion of your Waddeni account and personal data.</p>
+      </a>
+    </div>
+
+    <footer>
+      <p>للتواصل والدعم / Support: <a href="mailto:waddenieg@gmail.com">waddenieg@gmail.com</a></p>
+      <p>© 2026 KS Solutions EG · <code>com.waddeni.app</code></p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حذف الحساب والبيانات | Account Deletion — وديني Waddeni</title>
+  <meta name="description" content="صفحة طلب حذف الحساب والبيانات الشخصية لتطبيق وديني (Waddeni) المقدم من KS Solutions EG." />
+  <style>
+    :root {
+      --bg: #070f26;
+      --surface: #0e1c45;
+      --border: rgba(148, 163, 184, 0.18);
+      --primary: #2563eb;
+      --primary-light: #60a5fa;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #162e6e 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(14, 28, 69, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(8px);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .pill:hover {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: var(--primary-light);
+      text-decoration: none;
+    }
+
+    .card {
+      background: rgba(14, 28, 69, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    h1 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.3; }
+    h2 {
+      margin: 24px 0 10px;
+      font-size: 1.15rem;
+      color: var(--primary-light);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p { margin: 8px 0 12px; color: var(--muted); }
+    ul, ol { margin: 8px 0 14px; padding-inline-start: 22px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .meta-item {
+      background: rgba(7, 15, 38, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      font-size: 0.8rem;
+      color: var(--subtle);
+      display: block;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .box-danger {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .box-info {
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    form {
+      background: rgba(7, 15, 38, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0a1638;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn:hover { filter: brightness(1.08); }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
+      margin: 34px 0;
+      opacity: 0.5;
+    }
+
+    .en-section {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-box {
+      background: #070f26;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.9rem;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      h1 { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">W</span>
+        <span>وديني · Waddeni</span>
+      </a>
+      <nav class="nav-links" aria-label="Quick navigation">
+        <a class="pill" href="#ar">العربية</a>
+        <a class="pill" href="#en">English</a>
+        <a class="pill" href="./privacy-policy.html">سياسة الخصوصية / Privacy</a>
+      </nav>
+    </header>
+
+    <!-- ARABIC VERSION -->
+    <section id="ar" class="card" lang="ar" dir="rtl">
+      <h1>طلب حذف الحساب والبيانات — وديني (Waddeni)</h1>
+      <p>يمكنك عبر هذه الصفحة طلب حذف حسابك وبياناتك الشخصية نهائياً من تطبيق <strong>وديني - Waddeni</strong> التابع للمطوّر <strong>KS Solutions EG</strong>، دون الحاجة لإعادة تثبيت التطبيق.</p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">اسم التطبيق</span>
+          <span class="meta-value">وديني - Waddeni</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">معرّف الحزمة</span>
+          <span class="meta-value">com.waddeni.app</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">المطوّر</span>
+          <span class="meta-value">KS Solutions EG</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">مدة التنفيذ</span>
+          <span class="meta-value">خلال 7 أيام عمل</span>
+        </div>
+      </div>
+
+      <h2>الخيار الأول: الحذف الفوري من داخل التطبيق</h2>
+      <div class="box-info">
+        <p>يمكنك حذف حسابك وجميع بياناتك فوراً من داخل تطبيق <strong>وديني - Waddeni</strong> عبر:</p>
+        <ol>
+          <li>افتح التطبيق وانتقل إلى تبويب <strong>«حسابي»</strong> (للراكب أو الكابتن).</li>
+          <li>اضغط على <strong>«حذف الحساب نهائياً»</strong> أسفل زر تسجيل الخروج.</li>
+          <li>اقرأ التحذير، علّم صح على مربع التأكيد، ثم اضغط <strong>«تأكيد الحذف النهائي»</strong>.</li>
+        </ol>
+      </div>
+
+      <h2>الخيار الثاني: طلب الحذف عبر الويب أو البريد الإلكتروني (إذا حذفت التطبيق)</h2>
+      <ol>
+        <li>املأ النموذج أدناه بالبريد الإلكتروني أو رقم الهاتف المسجَّل به حسابك في التطبيق.</li>
+        <li>اضغط على زر <strong>«فتح رسالة طلب الحذف»</strong> لإرسال الطلب إلى فريق الدعم عبر البريد الإلكتروني (أو أرسل رسالة مباشرة إلى <a href="mailto:waddenieg@gmail.com">waddenieg@gmail.com</a>).</li>
+        <li>سيتحقق فريقنا من ملكية الحساب، ثم يتم حذف الحساب والبيانات نهائياً وإرسال تأكيد لك خلال <strong>7 أيام عمل</strong>.</li>
+      </ol>
+
+      <form id="deleteFormAr">
+        <div class="field">
+          <label for="ar-email">البريد الإلكتروني المسجّل في التطبيق *</label>
+          <input id="ar-email" type="email" required placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label for="ar-phone">رقم الهاتف المسجّل (اختياري لتسريع التحقق)</label>
+          <input id="ar-phone" type="tel" placeholder="010XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label for="ar-role">نوع الحساب</label>
+          <select id="ar-role">
+            <option value="راكب (Passenger)">راكب (Passenger)</option>
+            <option value="كابتن (Captain)">كابتن (Captain)</option>
+            <option value="راكب وكابتن (Both)">راكب وكابتن (Both)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ar-reason">ملاحظات أو سبب الحذف (اختياري)</label>
+          <textarea id="ar-reason" rows="3" placeholder="اكتب أي تفاصيل إضافية..."></textarea>
+        </div>
+        <button class="btn" type="submit">فتح رسالة طلب الحذف عبر البريد</button>
+      </form>
+
+      <h2>البيانات التي يتم حذفها</h2>
+      <div class="box-danger">
+        <ul>
+          <li>حساب تسجيل الدخول ومعرّف المصادقة (Auth Account).</li>
+          <li>الاسم بالكامل، البريد الإلكتروني، ورقم الهاتف المحمول.</li>
+          <li>التفضيلات المحفوظة والإشعارات الخاصة بالحساب.</li>
+          <li>مستندات وصور التحقق الخاصة بالكباتن (رخصة القيادة، البطاقة الشخصية، صور المركبة).</li>
+          <li>بيانات الموقع المباشر وإحداثيات التتبع المرتبطة بالحساب.</li>
+        </ul>
+      </div>
+
+      <h2>البيانات التي قد نحتفظ بها مؤقتاً ومدة الاحتفاظ</h2>
+      <div class="box-info">
+        <p>قد نحتفظ بسجلات الحجوزات والرحلات السابقة <strong>بشكل مُجهَّل الهوية (بدون ربطها باسمك أو رقم هاتفك أو بريدك الإلكتروني)</strong> لمدة تصل إلى <strong>90 يوماً</strong> فقط عند الضرورة لأغراض السلامة، منع الاحتيال، تسوية النزاعات، أو الامتثال للمتطلبات القانونية، ثم تُحذف نهائياً بعد انتهاء المدة.</p>
+      </div>
+
+      <h2>الإرسال اليدوي بدون نموذج</h2>
+      <p>يمكنك إرسال بريد إلكتروني مباشرة من البريد المسجّل في حسابك إلى <a href="mailto:waddenieg@gmail.com">waddenieg@gmail.com</a> بعنوان: <code>Account Deletion Request - Waddeni</code> مع ذكر الإيميل أو رقم الهاتف المسجّل.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ENGLISH VERSION -->
+    <section id="en" class="card en-section" lang="en" dir="ltr">
+      <h1>Account &amp; Data Deletion Request — Waddeni (وديني)</h1>
+      <p>Use this page to request the permanent deletion of your account and associated personal data from <strong>Waddeni (وديني)</strong> (<code>com.waddeni.app</code>), developed by <strong>KS Solutions EG</strong>.</p>
+
+      <h2>Option 1: Instant Deletion Inside the App</h2>
+      <div class="box-info">
+        <p>You can permanently delete your account immediately from inside the <strong>Waddeni</strong> app:</p>
+        <ol>
+          <li>Open the app and go to the <strong>Profile</strong> tab (Passenger or Captain mode).</li>
+          <li>Tap <strong>"Delete Account Permanently"</strong> below the Log Out button.</li>
+          <li>Check the confirmation box and tap <strong>"Confirm Delete"</strong>.</li>
+        </ol>
+      </div>
+
+      <h2>Option 2: Request Deletion via Web or Email (If Uninstalled)</h2>
+      <ol>
+        <li>Complete the form below (or email us directly) using the email address registered with your Waddeni account.</li>
+        <li>Click <strong>"Open Deletion Request Email"</strong> to send your request to <a href="mailto:waddenieg@gmail.com">waddenieg@gmail.com</a>.</li>
+        <li>After verifying account ownership, we will permanently delete your account and personal data and send you confirmation within <strong>7 business days</strong>.</li>
+      </ol>
+
+      <form id="deleteFormEn">
+        <div class="field">
+          <label for="en-email">Registered Email Address *</label>
+          <input id="en-email" type="email" required placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label for="en-phone">Registered Phone Number (Optional)</label>
+          <input id="en-phone" type="tel" placeholder="+20 10XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label for="en-role">Account Type</label>
+          <select id="en-role">
+            <option value="Passenger">Passenger</option>
+            <option value="Captain">Captain</option>
+            <option value="Both (Passenger &amp; Captain)">Both (Passenger &amp; Captain)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="en-reason">Reason or Notes (Optional)</label>
+          <textarea id="en-reason" rows="3" placeholder="Any additional details..."></textarea>
+        </div>
+        <button class="btn" type="submit">Open Deletion Request Email</button>
+      </form>
+
+      <h2>Data That Will Be Deleted</h2>
+      <div class="box-danger">
+        <ul>
+          <li>Your authentication account and login credentials.</li>
+          <li>Personal profile details: full name, email address, and phone number.</li>
+          <li>Saved account preferences and notifications.</li>
+          <li>Captain verification documents and uploaded photos (driver's license, national ID, vehicle photos).</li>
+          <li>Live tracking coordinates associated with your account.</li>
+        </ul>
+      </div>
+
+      <h2>Data Retained Temporarily &amp; Retention Period</h2>
+      <div class="box-info">
+        <p>Anonymized trip and booking records (stripped of your name, email, and phone number) may be retained for up to <strong>90 days</strong> solely where necessary for safety, fraud prevention, dispute resolution, or legal compliance, after which they are permanently deleted.</p>
+      </div>
+
+      <h2>Manual Email Instructions</h2>
+      <p>If your device does not have an email app configured, send an email directly from your registered email address to <a href="mailto:waddenieg@gmail.com">waddenieg@gmail.com</a> with:</p>
+      <div class="code-box">Subject: Account Deletion Request - Waddeni (com.waddeni.app)
+Body: Please permanently delete my Waddeni account registered with email: [your-email] / phone: [your-phone].</div>
+    </section>
+
+    <footer>
+      <p>© 2026 KS Solutions EG — وديني (Waddeni). All rights reserved.</p>
+      <p><a href="./index.html">الرئيسية / Home</a> · <a href="./privacy-policy.html">سياسة الخصوصية / Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const SUPPORT_EMAIL = "waddenieg@gmail.com";
+
+    function buildMailto(subject, lines) {
+      const body = lines.filter(Boolean).join("\n");
+      return "mailto:" + SUPPORT_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+    }
+
+    document.getElementById("deleteFormAr").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("ar-email").value.trim();
+      const phone = document.getElementById("ar-phone").value.trim();
+      const role = document.getElementById("ar-role").value;
+      const reason = document.getElementById("ar-reason").value.trim();
+      window.location.href = buildMailto(
+        "طلب حذف حساب - وديني Waddeni (com.waddeni.app)",
+        [
+          "مرحباً فريق دعم وديني (KS Solutions EG)،",
+          "",
+          "أرغب في حذف حسابي وجميع بياناتي الشخصية نهائياً من تطبيق وديني - Waddeni.",
+          "البريد الإلكتروني المسجّل: " + email,
+          phone ? "رقم الهاتف: " + phone : "",
+          "نوع الحساب: " + role,
+          reason ? "ملاحظات: " + reason : ""
+        ]
+      );
+    });
+
+    document.getElementById("deleteFormEn").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("en-email").value.trim();
+      const phone = document.getElementById("en-phone").value.trim();
+      const role = document.getElementById("en-role").value;
+      const reason = document.getElementById("en-reason").value.trim();
+      window.location.href = buildMailto(
+        "Account Deletion Request - Waddeni (com.waddeni.app)",
+        [
+          "Hello Waddeni Support (KS Solutions EG),",
+          "",
+          "Please permanently delete my account and personal data from the Waddeni app (com.waddeni.app).",
+          "Registered email: " + email,
+          phone ? "Phone number: " + phone : "",
+          "Account type: " + role,
+          reason ? "Notes: " + reason : ""
+        ]
+      );
+    });
+  </script>
+</body>
+</html>
